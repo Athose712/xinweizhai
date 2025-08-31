@@ -1,0 +1,68 @@
+<!--pages/my-favorites/my-favorites.wxml-->
+<view class="favorites-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 收藏列表 -->
+  <view wx:elif="{{favorites.length > 0}}" class="favorites-list">
+    <view 
+      wx:for="{{favorites}}" 
+      wx:key="id" 
+      class="favorite-item"
+      data-post-id="{{item.postId}}"
+      bindtap="viewPost"
+    >
+      <!-- 帖子图片 -->
+      <view class="post-image" wx:if="{{item.images && item.images.length > 0}}">
+        <image src="{{item.images[0]}}" mode="aspectFill"></image>
+      </view>
+      
+      <!-- 帖子内容 -->
+      <view class="post-content">
+        <view class="post-title" wx:if="{{item.title}}">{{item.title}}</view>
+        <view class="post-text">{{item.content}}</view>
+        
+        <!-- 帖子信息 -->
+        <view class="post-info">
+          <view class="author-info">
+            <text class="author-name">{{item.authorName}}</text>
+            <text class="post-time">{{item.createdAt}}</text>
+          </view>
+          <view class="post-stats">
+            <text class="stat">❤️ {{item.likeCount}}</text>
+            <text class="stat">💬 {{item.commentCount}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 取消收藏按钮 -->
+      <view 
+        class="remove-favorite-btn" 
+        data-id="{{item.id}}"
+        data-title="{{item.title || item.content.slice(0, 20)}}"
+        bindtap="removeFavorite"
+        catchtap="removeFavorite"
+      >
+        <text class="remove-icon">❌</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <view class="empty-icon">⭐</view>
+    <view class="empty-text">还没有收藏任何帖子</view>
+    <view class="empty-hint">在感兴趣的帖子上点击收藏按钮即可添加到这里</view>
+    <button class="back-to-forum-btn" bindtap="backToForum">去逛逛论坛</button>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view wx:if="{{error}}" class="error-container">
+    <view class="error-icon">😵</view>
+    <text class="error-text">{{error}}</text>
+    <button class="retry-btn" bindtap="loadFavorites">重新加载</button>
+  </view>
+</view>

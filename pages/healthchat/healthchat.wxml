@@ -1,0 +1,107 @@
+<view class="page">
+  <!-- 右上角加号按钮 -->
+  <view class="floating-add-button" bindtap="onAddButtonTap">
+    <image src="/images/jiahao1.png" class="floating-add-icon"></image>
+  </view>
+
+  <!-- 聊天内容区域 -->
+  <view class="chat-content">
+    <scroll-view class="chat-messages" scroll-y="true" scroll-top="{{scrollTop}}" bindscrolltolower="onScrollToLower">
+      <!-- Agent初始化状态提示 -->
+      <view wx:if="{{!agentInitialized}}" class="message-item bot-message">
+        <view class="message-avatar">
+          <image src="/images/robot1.png" class="avatar-image"></image>
+        </view>
+        <view class="message-bubble">
+          <view class="message-text">正在连接养生助手...</view>
+          <view class="message-text">请稍候，正在根据您的体质准备个性化建议~</view>
+        </view>
+      </view>
+
+      <!-- 动态聊天消息列表 -->
+      <view wx:for="{{messages}}" wx:key="index" class="message-item {{item.role === 'user' ? 'user-message' : 'bot-message'}}">
+        <!-- 机器人消息 -->
+        <view wx:if="{{item.role === 'assistant'}}" class="message-avatar">
+          <image src="/images/robot1.png" class="avatar-image"></image>
+        </view>
+        
+        <view class="message-bubble">
+          <view class="message-text">{{item.content}}</view>
+          <view class="message-time">{{item.time}}</view>
+        </view>
+        
+        <!-- 用户消息没有头像 -->
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-row">
+      <!-- 输入框 -->
+      <view class="input-container">
+        <input class="message-input" 
+               placeholder="发消息或按住说话" 
+               value="{{inputText}}"
+               bindinput="onInputChange"
+               confirm-type="send"
+               bindconfirm="sendMessage"
+               cursor-spacing="16"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上传饮食数据确认弹窗 -->
+  <view class="upload-popup {{showUploadPopup ? 'show' : ''}}" wx:if="{{showUploadPopup}}">
+    <!-- 背景遮罩 -->
+    <view class="popup-mask" bindtap="closeUploadPopup"></view>
+    
+    <!-- 弹窗内容 -->
+    <view class="upload-popup-content">
+      <!-- 机器人图标 -->
+      <view class="popup-robot-icon">
+        <image src="/images/robot1.png" class="popup-robot-image"></image>
+      </view>
+      
+      <!-- 弹窗标题 -->
+      <view class="popup-title">
+        是否一键上传最近饮食数据
+      </view>
+      
+      <!-- 按钮组 -->
+      <view class="popup-buttons">
+        <view class="popup-button yes-button" bindtap="confirmUpload">
+          <text class="button-text">Yes</text>
+        </view>
+        <view class="popup-button no-button" bindtap="cancelUpload">
+          <text class="button-text">No</text>
+              </view>
+    </view>
+    
+    <!-- 论坛跳转按钮 -->
+    <view class="forum-button" bindtap="goToForum">
+      <text class="forum-text">去养生圈交流</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 底部导航栏 -->
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="onNavTap" data-nav="home">
+      <image src="/images/home.png" class="nav-icon"></image>
+      <text class="nav-text">主页</text>
+    </view>
+    <view class="nav-item active" bindtap="onNavTap" data-nav="agent">
+      <image src="/images/agent.png" class="nav-icon"></image>
+      <text class="nav-text">养生助手</text>
+    </view>
+    <view class="nav-item" bindtap="onNavTap" data-nav="community">
+      <image src="/images/community.png" class="nav-icon"></image>
+      <text class="nav-text">社区</text>
+    </view>
+    <view class="nav-item" bindtap="onNavTap" data-nav="my">
+      <image src="/images/my.png" class="nav-icon"></image>
+      <text class="nav-text">我的</text>
+    </view>
+  </view>
+</view>

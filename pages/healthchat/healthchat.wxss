@@ -1,0 +1,468 @@
+/* 页面整体样式 */
+.page {
+  background-color: #F8F6F2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 输入框右侧浮动加号按钮 */
+.floating-add-button {
+  position: fixed;
+  bottom: 155rpx; /* 与对话框保持适当距离 */
+  right: 30rpx;   /* 靠右侧 */
+  width: 100rpx;
+  height: 100rpx;
+  background-color: #1A4B33;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(26, 75, 51, 0.4);
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.floating-add-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 16rpx rgba(26, 75, 51, 0.5);
+}
+
+.floating-add-icon {
+  width: 48rpx;
+  height: 48rpx;
+  filter: brightness(0) invert(1);
+}
+
+/* 聊天内容区域 */
+.chat-content {
+  flex: 1;
+  padding-bottom: 160rpx; /* 为输入区域和底部导航栏留空间 */
+  overflow: hidden;
+}
+
+/* 聊天消息滚动区域 */
+.chat-messages {
+  height: 100%;
+  padding: 40rpx 20rpx 20rpx 20rpx;
+  box-sizing: border-box;
+}
+
+/* 消息项容器 */
+.message-item {
+  display: flex;
+  margin-bottom: 32rpx;
+  align-items: flex-start;
+}
+
+/* 机器人消息（左对齐） */
+.bot-message {
+  justify-content: flex-start;
+}
+
+/* 用户消息（右对齐） */
+.user-message {
+  justify-content: flex-end;
+}
+
+/* 消息头像 */
+.message-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #E8F5E8;
+  box-shadow: 0 4rpx 16rpx rgba(26, 75, 51, 0.2);
+}
+
+/* 消息气泡 */
+.message-bubble {
+  max-width: 480rpx;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  position: relative;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 机器人消息气泡样式 */
+.bot-message .message-bubble {
+  background-color: white;
+  border: 2rpx solid #E8F5E8;
+}
+
+/* 用户消息气泡样式 */
+.user-message .message-bubble {
+  background-color: #1A4B33;
+  color: white;
+  margin-left: 20rpx;
+}
+
+/* 消息文字 */
+.message-text {
+  font-size: 32rpx;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.user-message .message-text {
+  color: white;
+}
+
+.message-text:last-child {
+  margin-bottom: 0;
+}
+
+/* 消息时间 */
+.message-time {
+  font-size: 24rpx;
+  color: #999;
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+.user-message .message-time {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 输入区域 */
+.input-area {
+  position: fixed;
+  bottom: 120rpx; /* 底部导航栏高度 */
+  left: 0;
+  right: 0;
+  background-color: #F8F6F2;
+  border-top: 1rpx solid #E8E8E8;
+  z-index: 1000;
+}
+
+/* 输入行 */
+.input-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+}
+
+/* 输入容器 */
+.input-container {
+  width: 100%;
+  background-color: white;
+  border-radius: 36rpx;
+  padding: 0 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 输入框 */
+.message-input {
+  width: 100%;
+  height: 72rpx;
+  font-size: 32rpx;
+  color: #333;
+  line-height: 72rpx;
+}
+
+.message-input::placeholder {
+  color: #999;
+}
+
+
+
+/* 底部导航栏样式 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #F8F6F2;
+  border-top: 1rpx solid #E8E8E8;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  z-index: 1000;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 导航项 */
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  min-height: 80rpx;
+}
+
+/* 导航项点击效果 */
+.nav-item:active {
+  transform: scale(0.95);
+  background-color: #E8F5E8;
+}
+
+/* 导航图标 */
+.nav-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 6rpx;
+  transition: all 0.2s ease;
+}
+
+/* 导航文字 */
+.nav-text {
+  font-size: 22rpx;
+  color: #4A4A4A;
+  line-height: 1.2;
+  text-align: center;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+/* 当前页面选中状态 */
+.nav-item.active .nav-text {
+  color: #1A4B33;
+  font-weight: 600;
+}
+
+.nav-item.active .nav-icon {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* 消息气泡动画 */
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-item {
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .nav-icon {
+    width: 44rpx;
+    height: 44rpx;
+    margin-bottom: 4rpx;
+  }
+  
+  .nav-text {
+    font-size: 20rpx;
+  }
+  
+  .nav-item {
+    padding: 6rpx 12rpx;
+  }
+  
+  .message-bubble {
+    max-width: 400rpx;
+    padding: 20rpx;
+  }
+  
+  .message-text {
+    font-size: 30rpx;
+  }
+  
+  .input-row {
+    padding: 16rpx;
+    gap: 12rpx;
+  }
+}
+
+/* 滚动条样式 (webkit浏览器) */
+.chat-messages::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(26, 75, 51, 0.3);
+  border-radius: 6rpx;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 75, 51, 0.5);
+}
+
+/* ====== 上传饮食数据确认弹窗样式 ====== */
+
+/* 弹窗容器 */
+.upload-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 弹窗显示状态 */
+.upload-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 背景遮罩 */
+.popup-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 弹窗内容 */
+.upload-popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600rpx;
+  background-color: #F5F0E8;
+  border-radius: 32rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+  animation: popupSlideIn 0.3s ease-out;
+  padding: 60rpx 40rpx 50rpx 40rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* 弹窗动画 */
+@keyframes popupSlideIn {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 机器人图标容器 */
+.popup-robot-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+/* 机器人图片 */
+.popup-robot-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background-color: #E8F5E8;
+  box-shadow: 0 4rpx 16rpx rgba(26, 75, 51, 0.2);
+}
+
+/* 弹窗标题 */
+.popup-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 48rpx;
+  text-align: center;
+}
+
+/* 按钮组 */
+.popup-buttons {
+  display: flex;
+  gap: 24rpx;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 按钮基础样式 */
+.popup-button {
+  flex: 1;
+  max-width: 200rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.15);
+}
+
+/* Yes按钮（深绿色） */
+.yes-button {
+  background-color: #1A4B33;
+}
+
+.yes-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(26, 75, 51, 0.4);
+}
+
+/* No按钮（浅绿色） */
+.no-button {
+  background-color: #7A9B7A;
+}
+
+.no-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(122, 155, 122, 0.4);
+}
+
+/* 按钮文字 */
+.button-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: white;
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .upload-popup-content {
+    width: 540rpx;
+    padding: 50rpx 30rpx 40rpx 30rpx;
+  }
+  
+  .popup-robot-image {
+    width: 100rpx;
+    height: 100rpx;
+  }
+  
+  .popup-title {
+    font-size: 32rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .popup-button {
+    height: 72rpx;
+  }
+  
+  .button-text {
+    font-size: 30rpx;
+  }
+}

@@ -1,0 +1,87 @@
+<!--pages/my/my.wxml-->
+<view class="page">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view class="profile">
+    <image class="avatar" src="/figure/default_icon.png"></image>
+    <view class="name"> {{ profile.username || '未命名'}}</view>
+    <text class="account">账号：XXXXXXXX</text>
+  </view>
+  
+  <view class="info"> 
+    <view class="info-item"> 
+      <image style="width: 70rpx; height: 70rpx; background-color: #ffffff;" src="/figure/mycredit.png" mode="aspectFill" ></image>  
+      <text class = "label">我的积分</text>
+      <text class="points">{{points}}</text>
+    </view>
+    <view class="info-item">
+      <image style="width: 70rpx; height: 70rpx; background-color: #ffffff;" src="/figure/ranking.png" mode="aspectFill" ></image>
+      <text class="label" >排行榜</text>
+      <text class="rank">{{rank}}</text>
+    </view>
+    <view class="info-item">
+      <image style="width: 70rpx; height: 70rpx; background-color: #ffffff;" src="/figure/member.png" mode="aspectFill" ></image>
+      <text class="label">我的会员</text>
+      <image style="width: 140rpx; height: 45rpx; background-color: #ffffff;" src="/figure/new_member.png" mode="aspectFill" ></image>
+    </view>
+  </view>
+  
+  <view class="reports">
+    <navigator url="/pages/userprofile/userprofile" class="report-item1">
+      <image style="width: 35px; height: 30px; background-color: #ffffff;" src="/figure/document.png" mode="aspectFill" ></image>
+      <text>我的个人信息档案</text>
+      <text class="arrow1">›</text>
+    </navigator>
+    <navigator url="/pages/condition_report/condition_report" class="report-item2">
+      <image style="width: 30px; height: 32px; background-color: #ffffff;" src="/figure/condition_report.png" mode="aspectFill" ></image>
+      <text>我的中医体质报告</text>
+      <text class="arrow2">›</text>
+    </navigator>
+    <navigator url="/pages/MoodDietReport/MoodDietReport" class="report-item3">
+      <image style="width: 30px; height: 29px; background-color: #ffffff;" src="/figure/mood_report.png" mode="aspectFill" ></image>
+      <text>我的情绪饮食报告</text>
+      <text class="arrow3">›</text>
+    </navigator>
+    <navigator url="/pages/forum/forum" class="report-item4" bindtap="goToForum">
+      <image style="width: 30px; height: 29px; background-color: #ffffff;" src="/figure/society_navigate.png" mode="aspectFill" ></image>
+      <text>养生圈</text>
+      <text class="arrow4">›</text>
+    </navigator>
+    <navigator url="/pages/my-favorites/my-favorites" class="report-item5" bindtap="goToFavorites">
+      <image style="width: 30px; height: 29px; background-color: #ffffff;" src="/images/celebration.png" mode="aspectFill" ></image>
+      <text>我的收藏</text>
+      <text class="arrow5">›</text>
+    </navigator>
+  </view>
+  
+  <view class="settings">
+    <navigator url="/pages/settings/settings" class="settings-item">
+      <image style="width: 26px; height: 25px; background-color: #ffffff;" src="/figure/settings.png" mode="aspectFill" ></image>
+      <text>设置</text>
+      <text class="arrow4">›</text>
+    </navigator>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="onNavTap" data-nav="home">
+      <image src="/images/home.png" class="nav-icon"></image>
+      <text class="nav-text">主页</text>
+    </view>
+    <view class="nav-item" bindtap="onNavTap" data-nav="agent">
+      <image src="/images/agent.png" class="nav-icon"></image>
+      <text class="nav-text">养生助手</text>
+    </view>
+    <view class="nav-item" bindtap="onNavTap" data-nav="community">
+      <image src="/images/community.png" class="nav-icon"></image>
+      <text class="nav-text">社区</text>
+    </view>
+    <view class="nav-item active" bindtap="onNavTap" data-nav="my">
+      <image src="/images/my.png" class="nav-icon"></image>
+      <text class="nav-text">我的</text>
+    </view>
+  </view>
+</view>

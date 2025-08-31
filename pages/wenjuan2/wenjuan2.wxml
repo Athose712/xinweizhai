@@ -1,0 +1,96 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="app-header">
+    <text class="title">心味斋</text>
+  </view>
+
+  <!-- 主体 -->
+  <view class="content">
+    <view class="title-box">
+      <text class="hi-text">Hi~</text>
+      <text class="sub-text">让我们更好地了解你!</text>
+    </view>
+
+    <!-- 主进度条 -->
+    <view class="progress-wrap">
+      <view class="progress-bar" style="width: {{mainProgress + '%'}}"></view>
+    </view>
+
+    <!-- 饮食观念 -->
+    <view class="form-card">
+      <text class="form-title">饮食观念</text>
+      <radio-group class="radio-group" bindchange="handleDietaryChange">
+        <label>
+          <radio value="enjoyment" checked="{{dietaryView==='enjoyment'}}" />
+          饮食是生活乐趣，绝不将就!
+        </label>
+        <label>
+          <radio value="survival" checked="{{dietaryView==='survival'}}" />
+          吃饭只是为了生存，简单就好
+        </label>
+        <label>
+          <radio value="novelty" checked="{{dietaryView==='novelty'}}" />
+          喜欢尝试新奇食物，追求新鲜感
+        </label>
+        <label>
+          <radio value="comfortZone" checked="{{dietaryView==='comfortZone'}}" />
+          只吃熟悉的食物，待在舒适区
+        </label>
+        <view class="radio-with-input">
+          <radio value="other" checked="{{dietaryView==='other'}}" />
+          <text>其他</text>
+          <input 
+            wx:if="{{dietaryView==='other'}}"
+            placeholder="请输入"
+            value="{{otherText}}"
+            bindinput="handleOtherInput"
+          />
+        </view>
+      </radio-group>
+    </view>
+
+    <!-- 口味偏好 -->
+    <view class="form-card">
+      <text class="form-title">口味偏好</text>
+
+      <view class="flavor-grid">
+        <block wx:for="{{flavors}}" wx:key="name" wx:for-item="flavorItem">
+          <view class="flavor-item">
+            <text>{{flavorItem.label}}</text>
+            <view class="stars">
+              <block wx:for="{{[1,2,3,4,5]}}" wx:key="*this" wx:for-index="starIndex">
+                <view 
+                  class="star {{flavorItem.rating >= starIndex+1 ? 'star-on' : 'star-off'}}"
+                  data-flavor="{{flavorItem.name}}"
+                  data-rating="{{starIndex+1}}"
+                  bindtap="handleStarTap"
+                >★</view>
+              </block>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 荤素搭配偏好 -->
+    <view class="form-card">
+      <text class="form-title">荤素搭配偏好</text>
+      <view class="meat-veg">
+        <text>爱吃素</text>
+        <slider 
+          min="0" max="100" step="1"
+          value="{{meatVegRatio}}"
+          bindchange="handleRatioChange"
+          activeColor="#C4B39D"
+        />
+        <text>爱吃肉</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部箭头 -->
+  <view class="footer">
+    <image src="/images/arrow1.png" class="arrow-btn" bindtap="goPrev" />
+    <image src="/images/arrow.png" class="arrow-btn" bindtap="goNext" />
+  </view>
+</view>

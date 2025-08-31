@@ -1,0 +1,35 @@
+<view class="page">
+  <!-- 顶部标题栏留给系统导航栏，不自定义 -->
+
+  <!-- 问候语及进度条 -->
+  <view class="header">
+    <text class="title">Hi~</text>
+    <text class="subtitle">让我们更好地了解你！</text>
+    <view class="progress-container">
+             <view class="progress-bar" style="width: {{mainProgress + '%'}}"></view>
+    </view>
+  </view>
+
+  <!-- 问卷 -->
+  <view class="card">
+    <text class="section-title">体质测评</text>
+
+    <block wx:for="{{quizData}}" wx:key="id" wx:for-item="question">
+      <view class="question">{{index + 1}}. {{question.question}}</view>
+
+      <radio-group data-qid="{{question.id}}" bindchange="onRadioChange">
+        <label wx:for="{{question.options}}" wx:key="value" wx:for-item="option" class="option">
+          <radio class="radio-btn" color="#8B5E3C" value="{{option.value}}"
+                 checked="{{answers[question.id] && answers[question.id].value === option.value}}" />
+          <text class="option-text">{{option.text}}</text>
+        </label>
+      </radio-group>
+    </block>
+  </view>
+
+  <!-- 底部箭头 -->
+  <view class="footer">
+    <image src="/images/arrow1.png" class="arrow-btn" bindtap="prevPage" />
+    <image src="/images/arrow.png" class="arrow-btn" bindtap="nextPage" />
+  </view>
+</view>

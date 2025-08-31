@@ -1,0 +1,74 @@
+<view class="page">
+  <!-- 应用头部 -->
+  <view class="app-header">
+    <text class="title">心味斋</text>
+  </view>
+
+  <!-- 主体内容 -->
+  <view class="content">
+    <view class="title-box">
+      <text class="hi-text">Hi~</text>
+      <text class="sub-text">让我们更好地了解你!</text>
+    </view>
+
+    <!-- 主进度条 -->
+    <view class="progress-wrap">
+      <view class="progress-bar" style="width: {{mainProgress + '%'}}"></view>
+    </view>
+
+    <!-- 表单卡片 -->
+    <view class="form-card">
+      <!-- 表单进度条 -->
+      <view class="progress-form-wrap">
+        <view class="progress-form-bar" style="width: {{formProgress + '%'}}"></view>
+      </view>
+
+      <text class="form-title">基本信息</text>
+
+      <!-- 输入：用户名 -->
+      <view class="form-row">
+        <text class="label">用户名</text>
+        <input class="input" data-name="username" value="{{userInfo.username}}" bindinput="handleInputChange" />
+      </view>
+
+      <!-- 输入：性别（原生 picker） -->
+      <view class="form-row">
+        <text class="label">性别</text>
+        <picker mode="selector" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="handleGenderChange">
+          <view class="picker">
+            {{genderOptions[genderIndex]}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 输入：年龄 -->
+      <view class="form-row">
+        <text class="label">年龄</text>
+        <input class="input" type="number" data-name="age" value="{{userInfo.age}}" bindinput="handleInputChange" />
+      </view>
+
+      <!-- 输入：身高 -->
+      <view class="form-row">
+        <text class="label">身高</text>
+        <input class="input" type="number" placeholder="单位: 厘米cm" data-name="height" value="{{userInfo.height}}" bindinput="handleInputChange" />
+      </view>
+
+      <!-- 输入：体重 -->
+      <view class="form-row">
+        <text class="label">体重</text>
+        <input class="input" type="number" placeholder="单位: 千克kg" data-name="weight" value="{{userInfo.weight}}" bindinput="handleInputChange" />
+      </view>
+
+      <!-- 输入：疾病史 -->
+      <view class="form-row">
+        <text class="label">疾病史</text>
+        <input class="input" data-name="medicalHistory" value="{{userInfo.medicalHistory}}" bindinput="handleInputChange" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮变成箭头图片 -->
+  <view class="footer">
+    <image src="/images/arrow.png" class="next-arrow" bindtap="goNext" mode="aspectFit"></image>
+  </view>
+</view>

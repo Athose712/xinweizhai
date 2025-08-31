@@ -1,0 +1,1553 @@
+.page {
+  background-color: #F8F6F2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  padding: 40rpx 20rpx 120rpx 20rpx; /* 增加底部padding为导航栏留空间 */
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 区块标题样式 */
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-left: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 心情选择卡片样式 */
+.mood-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600rpx;
+  margin: 0 auto; /* 使卡片居中 */
+}
+
+/* 心情选择器样式 */
+.mood-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.mood-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+  background: #F8F8F8;
+  border: 3rpx solid transparent;
+}
+
+.mood-item:active {
+  transform: scale(0.95);
+}
+
+.mood-item.selected {
+  background: #E8F5E8;
+  border-color: #1A4B33;
+  box-shadow: 0 4rpx 16rpx rgba(26, 75, 51, 0.2);
+}
+
+.mood-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+}
+
+/* 饮食打卡样式 */
+.meal-tracking-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600rpx;
+  margin: 0 auto; /* 使卡片居中 */
+}
+
+/* 天数选择器样式 */
+.day-selector {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 8rpx;
+}
+
+.day-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 8rpx;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.day-item:active {
+  transform: scale(0.95);
+}
+
+.day-item.active {
+  background: #1A4B33;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4rpx 12rpx rgba(26, 75, 51, 0.3);
+}
+
+/* 打卡内容区域 */
+.tracking-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  padding: 20rpx 0;
+}
+
+.score-section {
+  flex: 1;
+}
+
+.day-label {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.score-display {
+  font-size: 80rpx;
+  font-weight: bold;
+  color: #1A4B33;
+}
+
+/* 环形进度条容器 */
+.progress-ring-container {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* 背景圆环 */
+.progress-ring-bg {
+  width: 200rpx;
+  height: 200rpx;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  border: 16rpx solid #E8E8E8;
+  box-sizing: border-box;
+}
+
+/* 进度圆环基础样式 */
+.progress-ring-fill {
+  width: 200rpx;
+  height: 200rpx;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  border: 16rpx solid transparent;
+  box-sizing: border-box;
+  transform: rotate(-90deg); /* 从顶点开始（12点钟位置）*/
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 0次打卡 - 无进度 */
+.progress-0 {
+  border-color: transparent;
+}
+
+/* 1次打卡 - 1/3进度 (120度) */
+.progress-1 {
+  border-top-color: #A8D5A8;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  animation: progressFill1 0.8s ease-out forwards;
+}
+
+/* 2次打卡 - 2/3进度 (240度) */
+.progress-2 {
+  border-top-color: #6B9B6B;
+  border-right-color: #6B9B6B;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  animation: progressFill2 0.8s ease-out forwards;
+}
+
+/* 3次打卡 - 完整进度 (360度) */
+.progress-3 {
+  border-color: #1A4B33;
+  animation: progressFill3 0.8s ease-out forwards;
+}
+
+/* 进度条填充动画 - 改进的边框动画 */
+@keyframes progressFill1 {
+  0% {
+    border-color: transparent;
+    transform: rotate(-90deg) scale(0.8);
+  }
+  50% {
+    transform: rotate(-90deg) scale(1.05);
+  }
+  100% {
+    border-top-color: #A8D5A8;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(-90deg) scale(1);
+  }
+}
+
+@keyframes progressFill2 {
+  0% {
+    border-color: transparent;
+    transform: rotate(-90deg) scale(0.8);
+  }
+  25% {
+    transform: rotate(-90deg) scale(1.02);
+  }
+  50% {
+    border-top-color: #6B9B6B;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(-90deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(-90deg) scale(1.02);
+  }
+  100% {
+    border-top-color: #6B9B6B;
+    border-right-color: #6B9B6B;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(-90deg) scale(1);
+  }
+}
+
+@keyframes progressFill3 {
+  0% {
+    border-color: transparent;
+    transform: rotate(-90deg) scale(0.8);
+  }
+  20% {
+    transform: rotate(-90deg) scale(1.02);
+  }
+  33% {
+    border-top-color: #1A4B33;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(-90deg) scale(1.08);
+  }
+  45% {
+    transform: rotate(-90deg) scale(1.02);
+  }
+  66% {
+    border-top-color: #1A4B33;
+    border-right-color: #1A4B33;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(-90deg) scale(1.05);
+  }
+  80% {
+    transform: rotate(-90deg) scale(1.02);
+  }
+  100% {
+    border-color: #1A4B33;
+    transform: rotate(-90deg) scale(1);
+  }
+}
+
+.add-button {
+  width: 80rpx;
+  height: 80rpx;
+  background: #1A4B33;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  box-shadow: 0 4rpx 16rpx rgba(26, 75, 51, 0.3);
+  transition: all 0.3s ease;
+}
+
+.add-button:active {
+  transform: translate(-50%, -50%) scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(26, 75, 51, 0.4);
+}
+
+.add-icon {
+  width: 40rpx;
+  height: 40rpx;
+  filter: brightness(0) invert(1);
+}
+
+/* 添加一些微动画效果 */
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: rotate(-90deg) scale(1);
+  }
+  50% {
+    transform: rotate(-90deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(-90deg) scale(1);
+  }
+}
+
+/* 进度条容器动画效果 */
+.progress-ring-container.animate {
+  animation: pulse 0.8s ease-out;
+}
+
+.progress-ring-container.animate .progress-ring-fill {
+  animation: ringPulse 0.8s ease-out;
+}
+
+.progress-ring-container.animate .add-button {
+  animation: pulse 0.8s ease-out;
+}
+
+/* 按钮动画样式 */
+.button-animate {
+  animation: pulse 0.6s ease-out;
+}
+
+/* 进度条动画样式 */
+.progress-animate {
+  animation: ringPulse 0.8s ease-out;
+}
+
+/* 分数显示动画 */
+.score-display {
+  transition: all 0.3s ease;
+}
+
+/* 卡片阴影效果 */
+.meal-tracking-card:hover {
+  box-shadow: 0 12rpx 40rpx rgba(0,0,0,0.15);
+  transform: translateY(-2rpx);
+}
+
+/* ====== "Have a Good Day" 弹窗样式 ====== */
+
+/* 弹窗容器 */
+.good-day-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 弹窗显示状态 */
+.good-day-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 背景遮罩 */
+.popup-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 弹窗内容 */
+.popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600rpx;
+  height: 400rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: popupSlideIn 0.3s ease-out;
+}
+
+/* 弹窗动画 */
+@keyframes popupSlideIn {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 关闭按钮 */
+.popup-close {
+  position: absolute;
+  top: 20rpx;
+  right: 30rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.popup-close:hover {
+  background-color: #e0e0e0;
+  transform: scale(1.1);
+}
+
+.popup-close text {
+  font-size: 40rpx;
+  color: #666;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* 弹窗文字 */
+.popup-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+/* ====== 情绪原因选择弹窗样式 ====== */
+
+/* 情绪原因弹窗容器 */
+.emotion-reason-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 弹窗显示状态 */
+.emotion-reason-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 情绪弹窗内容 */
+.emotion-popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 640rpx;
+  max-height: 80vh;
+  background-color: #F5F0E8;
+  border-radius: 24rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+  animation: popupSlideIn 0.3s ease-out;
+  padding: 50rpx 40rpx 40rpx 40rpx;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* 情绪弹窗标题 */
+.emotion-popup-title {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #4A4A4A;
+  text-align: center;
+  margin-bottom: 50rpx;
+  line-height: 1.4;
+}
+
+/* 原因选项列表 */
+.reason-list {
+  margin-bottom: 32rpx;
+}
+
+/* 原因选项 */
+.reason-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  margin-bottom: 20rpx;
+  background-color: transparent;
+  border-radius: 0;
+  border: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.reason-item:active {
+  transform: scale(0.98);
+}
+
+.reason-item.selected {
+  background-color: transparent;
+}
+
+/* 勾选框 */
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid #999;
+  border-radius: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  transition: all 0.3s ease;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* 勾选框选中状态 */
+.checkbox.checked {
+  background-color: #1A4B33;
+  border-color: #1A4B33;
+  color: white;
+}
+
+/* 勾选框选中后的勾号 */
+.checkbox.checked::after {
+  content: "✓";
+  font-size: 24rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.checkbox-inner {
+  width: 100%;
+  height: 100%;
+  background-color: #4A4A4A;
+  border-radius: 2rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+/* 原因文字 */
+.reason-text {
+  flex: 1;
+  font-size: 36rpx;
+  color: #4A4A4A;
+  line-height: 1.4;
+}
+
+/* 聊天框入口 */
+.chat-entrance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 40rpx;
+  margin-bottom: 0;
+  background-color: #2D5016;
+  border-radius: 50rpx;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 36rpx;
+  color: white;
+  font-weight: normal;
+  text-align: center;
+}
+
+.chat-entrance:active {
+  transform: scale(0.98);
+  background-color: #234012;
+}
+
+/* 确认按钮 */
+.confirm-button {
+  width: 100%;
+  padding: 28rpx;
+  background-color: #ccc;
+  color: #999;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.confirm-button.active {
+  background-color: #1A4B33;
+  color: white;
+  box-shadow: 0 8rpx 24rpx rgba(26, 75, 51, 0.3);
+}
+
+.confirm-button.active:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(26, 75, 51, 0.4);
+}
+
+/* 弹窗滚动条样式 (webkit浏览器) */
+.emotion-popup-content::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+.emotion-popup-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6rpx;
+}
+
+.emotion-popup-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 6rpx;
+}
+
+.emotion-popup-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* ====== 饮食健康分低弹窗样式 ====== */
+
+/* 饮食健康分低弹窗容器 */
+.diet-health-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 弹窗显示状态 */
+.diet-health-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 饮食健康弹窗内容 */
+.diet-health-popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600rpx;
+  background-color: #F5F0E8;
+  border-radius: 24rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+  animation: popupSlideIn 0.3s ease-out;
+  padding: 50rpx 40rpx 40rpx 40rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* 饮食弹窗文字容器 */
+.diet-popup-text {
+  margin-bottom: 40rpx;
+}
+
+/* 饮食弹窗文字行 */
+.diet-text-line {
+  font-size: 36rpx;
+  color: #4A4A4A;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.diet-text-line:last-child {
+  margin-bottom: 0;
+}
+
+/* 和Calmi聊聊按钮 */
+.chat-with-calmi-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 40rpx;
+  background-color: #2D5016;
+  border-radius: 50rpx;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 32rpx;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(45, 80, 22, 0.3);
+}
+
+.chat-with-calmi-btn:active {
+  transform: scale(0.98);
+  background-color: #234012;
+  box-shadow: 0 4rpx 12rpx rgba(45, 80, 22, 0.4);
+}
+
+/* 响应式设计 - 饮食健康弹窗 */
+@media (max-width: 750rpx) {
+  .diet-health-popup-content {
+    width: 540rpx;
+    padding: 40rpx 30rpx 30rpx 30rpx;
+  }
+  
+  .diet-text-line {
+    font-size: 32rpx;
+  }
+  
+  .chat-with-calmi-btn {
+    font-size: 30rpx;
+    padding: 20rpx 36rpx;
+  }
+}
+
+/* ====== 饮食提交次数多于情绪的弹窗样式 ====== */
+
+/* 饮食完成弹窗容器 */
+.diet-greater-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 弹窗显示状态 */
+.diet-greater-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 饮食完成弹窗内容 */
+.diet-greater-popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 640rpx;
+  background: linear-gradient(135deg, #E8F5E8 0%, #F0F8F0 100%);
+  border-radius: 32rpx;
+  box-shadow: 0 24rpx 64rpx rgba(26, 75, 51, 0.15);
+  animation: popupSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 60rpx 40rpx 50rpx 40rpx;
+  box-sizing: border-box;
+  text-align: center;
+  border: 3rpx solid #B8E6B8;
+}
+
+/* 庆祝图标容器 */
+.celebration-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32rpx;
+  animation: celebrationBounce 1s ease-out;
+}
+
+/* 庆祝图片 */
+.celebration-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+}
+
+/* 弹窗主文字 */
+.popup-main-text {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #1A4B33;
+  line-height: 1.4;
+  margin-bottom: 24rpx;
+  text-shadow: 0 2rpx 4rpx rgba(26, 75, 51, 0.1);
+}
+
+/* 弹窗副文字 */
+.popup-sub-text {
+  font-size: 30rpx;
+  color: #4A7C4A;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+  opacity: 0.9;
+}
+
+/* 去心情记录按钮 */
+.mood-record-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 50rpx;
+  background: linear-gradient(135deg, #1A4B33 0%, #2D5916 100%);
+  border-radius: 50rpx;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 34rpx;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(26, 75, 51, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.mood-record-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.mood-record-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(26, 75, 51, 0.4);
+}
+
+.mood-record-btn:active::before {
+  left: 100%;
+}
+
+/* ====== 情绪提交次数多于饮食的弹窗样式 ====== */
+
+/* 情绪完成弹窗容器 */
+.emotion-greater-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 弹窗显示状态 */
+.emotion-greater-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 情绪完成弹窗内容 */
+.emotion-greater-popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 640rpx;
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFFBF0 100%);
+  border-radius: 32rpx;
+  box-shadow: 0 24rpx 64rpx rgba(255, 193, 7, 0.15);
+  animation: popupSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 60rpx 40rpx 50rpx 40rpx;
+  box-sizing: border-box;
+  text-align: center;
+  border: 3rpx solid #FFE082;
+}
+
+/* 去饮食打卡按钮 */
+.diet-checkin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 50rpx;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8A50 100%);
+  border-radius: 50rpx;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 34rpx;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.diet-checkin-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.diet-checkin-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 53, 0.4);
+}
+
+.diet-checkin-btn:active::before {
+  left: 100%;
+}
+
+/* 庆祝动画 */
+@keyframes celebrationBounce {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+/* 响应式设计 - 新弹窗 */
+@media (max-width: 750rpx) {
+  .diet-greater-popup-content,
+  .emotion-greater-popup-content {
+    width: 580rpx;
+    padding: 50rpx 30rpx 40rpx 30rpx;
+  }
+  
+  .celebration-image {
+    width: 100rpx;
+    height: 100rpx;
+  }
+  
+  .popup-main-text {
+    font-size: 38rpx;
+  }
+  
+  .popup-sub-text {
+    font-size: 28rpx;
+  }
+  
+  .mood-record-btn,
+  .diet-checkin-btn {
+    font-size: 32rpx;
+    padding: 24rpx 44rpx;
+  }
+}
+
+/* ====== 情绪饮食报告栏样式 ====== */
+
+/* 报告卡片样式 */
+.report-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600rpx;
+  margin: 0 auto;
+}
+
+/* 图表容器样式 */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 24rpx;
+}
+
+/* 图表画布样式 */
+.chart-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+/* 图例样式 */
+.chart-legend {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12rpx;
+  padding: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.emotion-dot {
+  background-color: #22c55e;
+}
+
+.diet-dot {
+  background-color: #ef4444;
+}
+
+.legend-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1;
+}
+
+/* X轴标签样式 */
+.x-axis-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40rpx;
+  margin-top: 16rpx;
+}
+
+.x-axis-labels .day-label {
+  font-size: 24rpx;
+  color: #666;
+  font-weight: 500;
+  text-align: center;
+  flex: 1;
+}
+
+/* 报告卡片悬停效果 */
+.report-card:hover {
+  box-shadow: 0 12rpx 40rpx rgba(0,0,0,0.15);
+  transform: translateY(-2rpx);
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .chart-container {
+    height: 350rpx;
+  }
+  
+  .chart-legend {
+    top: 16rpx;
+    right: 16rpx;
+    padding: 12rpx;
+  }
+  
+  .legend-text {
+    font-size: 22rpx;
+  }
+  
+  .x-axis-labels .day-label {
+    font-size: 22rpx;
+  }
+}
+
+/* ====== 当餐分析样式 ====== */
+
+/* 当餐分析卡片 */
+.meal-analysis-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600rpx;
+  margin: 0 auto;
+}
+
+/* 分析内容容器 */
+.analysis-content {
+  display: flex;
+  gap: 40rpx;
+}
+
+/* 左右侧分析区域 */
+.analysis-left,
+.analysis-right {
+  flex: 1;
+}
+
+/* 分析项容器 */
+.analysis-item {
+  margin-bottom: 32rpx;
+}
+
+.analysis-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 分析标签 */
+.analysis-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+/* 分析值 */
+.analysis-value {
+  font-size: 30rpx;
+  color: #666;
+  line-height: 1.6;
+  padding: 16rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  border-left: 6rpx solid #1A4B33;
+}
+
+/* ====== 下一餐建议样式 ====== */
+
+/* 下一餐建议卡片 */
+.next-meal-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600rpx;
+  margin: 0 auto;
+}
+
+/* 建议列表容器 */
+.suggestion-list {
+  width: 100%;
+}
+
+/* 建议项 */
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+  padding: 16rpx 0;
+}
+
+.suggestion-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 建议勾选框 */
+.suggestion-checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #1A4B33;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+  color: white;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+/* 建议文本 */
+.suggestion-text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+  flex: 1;
+  padding-top: 2rpx;
+}
+
+/* ====== 暂无数据卡片样式 ====== */
+
+/* 暂无数据卡片 */
+.no-data-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 60rpx 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600rpx;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* 暂无数据文本 */
+.no-data-text {
+  font-size: 32rpx;
+  color: #999;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+/* 暂无数据提示 */
+.no-data-hint {
+  font-size: 26rpx;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+/* ====== 卡片悬停效果 ====== */
+
+.meal-analysis-card:hover,
+.next-meal-card:hover,
+.no-data-card:hover {
+  box-shadow: 0 12rpx 40rpx rgba(0,0,0,0.15);
+  transform: translateY(-2rpx);
+}
+
+/* ====== 响应式设计 ====== */
+
+@media (max-width: 750rpx) {
+  .analysis-content {
+    flex-direction: column;
+    gap: 24rpx;
+  }
+  
+  .analysis-label {
+    font-size: 26rpx;
+  }
+  
+  .analysis-value {
+    font-size: 28rpx;
+    padding: 14rpx;
+  }
+  
+  .suggestion-checkbox {
+    width: 36rpx;
+    height: 36rpx;
+    font-size: 22rpx;
+    margin-right: 14rpx;
+  }
+  
+  .suggestion-text {
+    font-size: 28rpx;
+  }
+  
+  .no-data-text {
+    font-size: 30rpx;
+  }
+  
+  .no-data-hint {
+    font-size: 24rpx;
+  }
+}
+
+/* ====== 底部导航栏样式 ====== */
+
+/* 底部导航栏容器 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #F8F6F2;
+  border-top: 1rpx solid #E8E8E8;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  z-index: 1000;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 导航项 */
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  min-height: 80rpx;
+}
+
+/* 导航项点击效果 */
+.nav-item:active {
+  transform: scale(0.95);
+  background-color: #E8F5E8;
+}
+
+/* 导航图标 */
+.nav-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 6rpx;
+  transition: all 0.2s ease;
+}
+
+/* 导航文字 */
+.nav-text {
+  font-size: 22rpx;
+  color: #4A4A4A;
+  line-height: 1.2;
+  text-align: center;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+/* 当前页面选中状态 */
+.nav-item.active .nav-text {
+  color: #1A4B33;
+  font-weight: 600;
+}
+
+.nav-item.active .nav-icon {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* 响应式设计 - 小屏幕适配 */
+@media (max-width: 750rpx) {
+  .nav-icon {
+    width: 44rpx;
+    height: 44rpx;
+    margin-bottom: 4rpx;
+  }
+  
+  .nav-text {
+    font-size: 20rpx;
+  }
+  
+  .nav-item {
+    padding: 6rpx 12rpx;
+  }
+}
+
+/* ====== 固定机器人图标样式 ====== */
+
+/* 固定机器人图标容器 */
+.fixed-robot-icon {
+  position: fixed;
+  bottom: 140rpx; /* 在底部导航栏上方 */
+  right: 40rpx;
+  width: 120rpx;
+  height: 120rpx;
+  background: #1A4B33;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(26, 75, 51, 0.3);
+  z-index: 9998; /* 确保在大部分元素之上，但低于弹窗 */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* 机器人图标点击效果 */
+.fixed-robot-icon:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 16rpx rgba(26, 75, 51, 0.4);
+}
+
+/* 机器人图片样式 */
+.robot-image {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+}
+
+/* 机器人图标悬停效果 */
+.fixed-robot-icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12rpx 40rpx rgba(26, 75, 51, 0.4);
+}
+
+/* 响应式设计 - 机器人图标 */
+@media (max-width: 750rpx) {
+  .fixed-robot-icon {
+    width: 100rpx;
+    height: 100rpx;
+    bottom: 130rpx;
+    right: 30rpx;
+  }
+  
+  .robot-image {
+    width: 70rpx;
+    height: 70rpx;
+  }
+}
+
+/* ====== 知识速递轮播图样式 ====== */
+
+/* 知识速递轮播图卡片 */
+.knowledge-carousel-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600rpx;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* 轮播容器 */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+/* 轮播图片容器 */
+.carousel-images {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+/* 单个轮播项 */
+.carousel-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 16rpx;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* 当前显示的轮播项 */
+.carousel-item.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* 知识图片样式 */
+.knowledge-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+  object-fit: cover;
+}
+
+/* 轮播指示器容器 */
+.carousel-indicators {
+  position: absolute;
+  bottom: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12rpx;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+  backdrop-filter: blur(8rpx);
+}
+
+/* 指示器圆点 */
+.indicator-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+/* 活跃状态的指示器 */
+.indicator-dot.active {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+/* 知识速递卡片悬停效果 */
+.knowledge-carousel-card:hover {
+  box-shadow: 0 12rpx 40rpx rgba(0,0,0,0.15);
+  transform: translateY(-2rpx);
+}
+
+/* 轮播图淡入淡出效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.carousel-item.active {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* 响应式设计 - 轮播图 */
+@media (max-width: 750rpx) {
+  .carousel-container {
+    height: 350rpx;
+  }
+  
+  .carousel-indicators {
+    bottom: 16rpx;
+    padding: 10rpx 16rpx;
+  }
+  
+  .indicator-dot {
+    width: 10rpx;
+    height: 10rpx;
+  }
+  
+  .knowledge-carousel-card {
+    padding: 24rpx;
+  }
+}

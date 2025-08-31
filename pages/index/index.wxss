@@ -1,0 +1,128 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #F8F6F2;
+  font-family: sans-serif;
+}
+
+.status-bar {
+  background-color: #1A4B33;
+  color: white;
+  padding: 12rpx 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-icons text {
+  margin-left: 8rpx;
+}
+
+.app-header {
+  background-color: #1A4B33;
+  color: white;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.content {
+  padding: 24rpx;
+}
+
+.title-box {
+  margin-bottom: 24rpx;
+}
+.hi-text {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+.sub-text {
+  font-size: 28rpx;
+  color: #6B7280;
+}
+
+.progress-wrap {
+  width: 100%;
+  background-color: #E5E7EB;
+  border-radius: 9999rpx;
+  height: 10rpx;
+  margin-bottom: 32rpx;
+}
+.progress-bar {
+  height: 10rpx;
+  background-color: #C4B39D;
+  border-radius: 9999rpx;
+  transition: width 0.5s;
+}
+
+.form-card {
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  position: relative;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+}
+.progress-form-wrap {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  top: -8rpx;
+  background-color: #E5E7EB;
+  height: 6rpx;
+  border-radius: 9999rpx;
+}
+.progress-form-bar {
+  height: 6rpx;
+  background-color: #C4B39D;
+  border-radius: 9999rpx;
+  transition: width 0.3s;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.label {
+  width: 100rpx;
+  color: #4B5563;
+}
+.input {
+  flex: 1;
+  padding: 16rpx;
+  border: 1px solid #D1D5DB;
+  border-radius: 8rpx;
+}
+.picker {
+  flex: 1;
+  padding: 16rpx;
+  border: 1px solid #D1D5DB;
+  border-radius: 8rpx;
+}
+
+.footer {
+  padding: 24rpx;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.next-btn {
+  padding: 20rpx 40rpx;
+  background-color: #1A4B33;
+  color: white;
+  border-radius: 8rpx;
+}
+
+.next-arrow {
+  width: 80rpx;
+  height: 80rpx;
+  display: block;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.next-arrow:active {
+  opacity: 0.7;
+}

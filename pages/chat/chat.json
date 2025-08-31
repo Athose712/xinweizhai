@@ -1,0 +1,10 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "MoodBite",
+  "navigationBarBackgroundColor": "#1A4B33",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F8F6F2",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 50
+}

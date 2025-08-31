@@ -1,0 +1,77 @@
+<!-- 聊天页面 -->
+<view class="chat-page">
+  <!-- 顶部导航栏 -->
+  <view class="chat-header">
+    <view class="header-left" bindtap="goBack">
+      <image src="/images/arrow.png" class="back-icon"></image>
+    </view>
+    <view class="header-title">{{botInfo.name}}</view>
+    <view class="header-right">
+      <view class="header-action" bindtap="clearChat">
+        <text class="action-text">清空</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 聊天消息区域 -->
+  <view class="chat-content">
+    <scroll-view class="message-container" 
+                 scroll-y="true" 
+                 scroll-to-view="{{scrollToView}}" 
+                 scroll-with-animation="true">
+      
+      <view wx:for="{{messageList}}" wx:key="id" class="message-item {{item.type === 'user' ? 'user-message' : 'bot-message'}}" id="{{item.id}}">
+        
+        <!-- 机器人消息 -->
+        <view wx:if="{{item.type === 'bot'}}" class="avatar-container">
+          <image src="{{item.avatar}}" class="avatar"></image>
+        </view>
+        
+        <view class="message-bubble">
+          <view class="message-text">{{item.content}}</view>
+          <view class="message-time">{{item.timestamp}}</view>
+        </view>
+        
+        <!-- 用户消息没有头像 -->
+        
+      </view>
+
+      <!-- 正在输入提示 -->
+      <view wx:if="{{isSending}}" class="typing-indicator">
+        <view class="typing-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+        <text class="typing-text">{{botInfo.name}}正在输入...</text>
+      </view>
+
+    </scroll-view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-container">
+    <view class="input-wrapper">
+      <input 
+        class="message-input" 
+        type="text" 
+        placeholder="发消息或按住说话" 
+        value="{{inputText}}" 
+        bindinput="onInputChange"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+        maxlength="500"
+        adjust-position="{{true}}"
+        hold-keyboard="{{true}}"
+        cursor-spacing="20"
+        focus="{{inputFocus}}"
+        bindblur="onInputBlur"
+      />
+      <view class="send-button {{inputText.length > 0 ? 'active' : ''}}" bindtap="sendMessage">
+        发送
+      </view>
+    </view>
+  </view>
+
+
+</view>

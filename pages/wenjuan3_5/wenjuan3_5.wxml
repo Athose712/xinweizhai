@@ -1,0 +1,46 @@
+<view class="page">
+  <!-- 顶部标题栏留给系统导航栏，不自定义 -->
+
+  <!-- 问候语及进度条 -->
+  <view class="header">
+    <text class="title">Hi~</text>
+    <text class="subtitle">让我们更好地了解你！</text>
+    <view class="progress-container">
+      <view class="progress-bar" style="width: {{mainProgress + '%'}}"></view>
+    </view>
+  </view>
+
+  <!-- 问卷 -->
+  <view class="card">
+    <text class="section-title">体质测评</text>
+
+    <block wx:for="{{quizData}}" wx:key="id" wx:for-item="question">
+      <view class="question">{{question.id}}. {{question.question}}</view>
+
+      <radio-group data-qid="{{question.id}}" bindchange="onRadioChange">
+        <label wx:for="{{question.options}}" wx:key="value" wx:for-item="option" class="option">
+          <radio class="radio-btn" color="#8B5E3C" value="{{option.value}}"
+                 checked="{{answers[question.id] && answers[question.id].value === option.value}}" />
+          <text class="option-text">{{option.text}}</text>
+        </label>
+      </radio-group>
+    </block>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="footer">
+    <image src="/images/arrow1.png" class="arrow-btn" bindtap="prevPage" />
+    <button class="complete-btn" bindtap="completeQuiz">完成</button>
+  </view>
+
+  <!-- 完成弹窗 -->
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="hideModal">
+    <view class="modal-content" catchtap="">
+      <image src="/images/celebration.png" class="celebration-icon" />
+      <text class="modal-title">Upload Success</text>
+      <text class="modal-subtitle">您的个人信息已保存</text>
+      <text class="modal-description">可在"我的"界面查看</text>
+      <button class="home-btn" bindtap="goToHomepage">返回首页</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<!--pages/message/message.wxml-->
+<view class="message-container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info">
+      <view class="user-avatar">
+        <image src="{{user.avatarUrl || '/images/default-avatar.svg'}}" mode="aspectFill"></image>
+      </view>
+      <view class="user-details">
+        <view class="user-name">{{profile.nickname || user.nickName || '用户'}}</view>
+        <view class="user-stats">
+          <text class="stat-item">帖子: {{myPosts.length}}</text>
+          <text class="stat-item">获赞: 0</text>
+          <text class="stat-item">收藏: 0</text>
+        </view>
+      </view>
+    </view>
+    <view class="user-actions">
+      <button class="action-btn edit-btn" bindtap="editProfile">编辑资料</button>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goToChat">
+      <view class="menu-icon">💬</view>
+      <view class="menu-text">私信</view>
+      <view class="menu-arrow">></view>
+    </view>
+    <view class="menu-item" bindtap="goToSettings">
+      <view class="menu-icon">⚙️</view>
+      <view class="menu-text">设置</view>
+      <view class="menu-arrow">></view>
+    </view>
+  </view>
+
+  <!-- 内容标签栏 -->
+  <view class="content-tabs">
+    <view 
+      class="tab-item {{currentTab === 'posts' ? 'active' : ''}}" 
+      data-tab="posts" 
+      bindtap="switchTab"
+    >
+      我的帖子
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'likes' ? 'active' : ''}}" 
+      data-tab="likes" 
+      bindtap="switchTab"
+    >
+      我的点赞
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'favorites' ? 'active' : ''}}" 
+      data-tab="favorites" 
+      bindtap="switchTab"
+    >
+      我的收藏
+    </view>
+  </view>
+
+  <!-- 我的帖子列表 -->
+  <view class="posts-list" wx:if="{{currentTab === 'posts'}}">
+    <view wx:if="{{loadingPosts}}" class="loading-container">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <view wx:elif="{{myPosts.length > 0}}" class="posts-grid">
+      <view 
+        wx:for="{{myPosts}}" 
+        wx:key="id" 
+        class="post-item" 
+        data-id="{{item.id}}"
+        bindtap="viewPost"
+      >
+        <view class="post-image" wx:if="{{item.images && item.images.length > 0}}">
+          <image src="{{item.images[0]}}" mode="aspectFill"></image>
+        </view>
+        <view class="post-content">
+          <view class="post-title" wx:if="{{item.title}}">{{item.title}}</view>
+          <view class="post-text">{{item.content}}</view>
+          <view class="post-stats">
+            <text class="stat">❤️ {{item.likeCount}}</text>
+            <text class="stat">💬 {{item.commentCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:else class="empty-state">
+      <view class="empty-icon">📝</view>
+      <view class="empty-text">还没有发布任何帖子</view>
+      <button class="create-post-btn" bindtap="createPost">发布第一篇帖子</button>
+    </view>
+  </view>
+
+  <!-- 其他标签页内容 -->
+  <view class="tab-content" wx:elif="{{currentTab === 'likes'}}">
+    <view class="empty-state">
+      <view class="empty-icon">❤️</view>
+      <view class="empty-text">功能开发中</view>
+    </view>
+  </view>
+
+  <view class="tab-content" wx:elif="{{currentTab === 'favorites'}}">
+    <view class="empty-state">
+      <view class="empty-icon">⭐</view>
+      <view class="empty-text">功能开发中</view>
+    </view>
+  </view>
+</view>

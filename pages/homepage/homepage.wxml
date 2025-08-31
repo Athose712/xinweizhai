@@ -1,0 +1,335 @@
+<view class="page">
+  <view class="content">
+    <!-- 饮食打卡标题 -->
+    <view class="section-title">饮食打卡</view>
+    
+    <!-- 饮食打卡部分 -->
+    <view class="meal-tracking-card">
+      
+      <!-- 天数选择器 -->
+      <view class="day-selector">
+        <view wx:for="{{dayList}}" wx:key="index" 
+              class="day-item {{currentDay === item.day ? 'active' : ''}}"
+              bindtap="selectDay" data-day="{{item.day}}">
+          {{item.label}}
+        </view>
+      </view>
+
+      <!-- 打卡内容区域 (支持滑动切换) -->
+      <view class="tracking-content" 
+            bindtouchstart="touchStart"
+            bindtouchend="touchEnd">
+        <view class="score-section">
+          <view class="day-label">{{currentDayLabel}}</view>
+          <view class="score-display">{{currentScore}}分</view>
+        </view>
+
+        <!-- 环形进度条 -->
+        <view class="progress-ring-container {{showProgressAnimation ? 'animate' : ''}}" bindtap="takePhoto">
+          <!-- 背景圆环 -->
+          <view class="progress-ring-bg"></view>
+          <!-- 进度圆环 (根据打卡次数显示) -->
+          <view class="progress-ring-fill {{progressClass}} {{showProgressAnimation ? 'progress-animate' : ''}}"></view>
+          <!-- 加号按钮 -->
+          <view class="add-button {{showProgressAnimation ? 'button-animate' : ''}}">
+            <image src="/images/jiahao.png" class="add-icon"></image>
+          </view>
+
+        </view>
+      </view>
+    </view>
+
+    <!-- 心情选择标题 -->
+    <view class="section-title">心情选择</view>
+    
+    <!-- 心情选择部分 -->
+    <view class="mood-card">
+      <view class="mood-selector">
+        <view wx:for="{{moodList}}" wx:key="index" 
+              class="mood-item {{selectedMood === item.value ? 'selected' : ''}}"
+              bindtap="selectMood" data-mood="{{item.value}}">
+          <image src="{{item.image}}" class="mood-icon"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 情绪饮食报告标题 -->
+    <view class="section-title">情绪饮食报告</view>
+
+    <!-- 情绪饮食报告部分 -->
+    <view class="report-card">
+      <!-- 图表区域 -->
+      <view class="chart-container">
+        <!-- 图表画布 -->
+        <canvas class="chart-canvas" canvas-id="emotionDietChart" id="emotionDietChart"></canvas>
+        
+        <!-- 图例 -->
+        <view class="chart-legend">
+          <view class="legend-item">
+            <view class="legend-dot emotion-dot"></view>
+            <text class="legend-text">心情值</text>
+          </view>
+          <view class="legend-item">
+            <view class="legend-dot diet-dot"></view>
+            <text class="legend-text">饮食值</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- X轴标签 -->
+      <view class="x-axis-labels">
+        <view wx:for="{{chartDays}}" wx:key="index" class="day-label">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 当餐分析标题 -->
+    <view class="section-title">当餐分析</view>
+
+    <!-- 当餐分析部分 -->
+    <view class="meal-analysis-card" wx:if="{{hasMealData}}">
+      <view class="analysis-content">
+        <!-- 左侧分析 -->
+        <view class="analysis-left">
+          <!-- 烹调分析 -->
+          <view class="analysis-item">
+            <view class="analysis-label">【烹调分析】</view>
+            <view class="analysis-value cooking-analysis">{{currentMealAnalysis.kindandcook}}</view>
+          </view>
+        </view>
+
+        <!-- 右侧分析 -->
+        <view class="analysis-right">
+          <!-- 中医属性 -->
+          <view class="analysis-item">
+            <view class="analysis-label">【中医属性】</view>
+            <view class="analysis-value tcm-nature">{{currentMealAnalysis.natureandbodycondition}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 暂无数据提示 -->
+    <view class="no-data-card" wx:else>
+      <view class="no-data-text">暂无餐食分析数据</view>
+      <view class="no-data-hint">请先上传餐食照片进行分析</view>
+    </view>
+
+    <!-- 下一餐建议标题 -->
+    <view class="section-title">下一餐建议</view>
+
+    <!-- 下一餐建议部分 -->
+    <view class="next-meal-card" wx:if="{{hasMealData}}">
+      <view class="suggestion-list">
+        <view class="suggestion-item" wx:for="{{currentMealAnalysis.suggestionList}}" wx:key="index">
+          <view class="suggestion-checkbox">✓</view>
+          <view class="suggestion-text">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 暂无建议提示 -->
+    <view class="no-data-card" wx:else>
+      <view class="no-data-text">暂无下餐建议</view>
+      <view class="no-data-hint">请先上传餐食照片获取个性化建议</view>
+    </view>
+
+    <!-- 知识速递标题 -->
+    <view class="section-title">知识速递</view>
+
+    <!-- 知识速递轮播图 -->
+    <view class="knowledge-carousel-card">
+      <view class="carousel-container">
+        <view class="carousel-images">
+          <view wx:for="{{knowledgeImages}}" wx:key="index" 
+                class="carousel-item {{currentKnowledgeIndex === index ? 'active' : ''}}"
+                style="transform: translateX({{(index - currentKnowledgeIndex) * 100}}%);">
+            <image src="{{item}}" class="knowledge-image" mode="aspectFill"></image>
+          </view>
+        </view>
+        
+        <!-- 轮播指示器 -->
+        <view class="carousel-indicators">
+          <view wx:for="{{knowledgeImages}}" wx:key="index" 
+                class="indicator-dot {{currentKnowledgeIndex === index ? 'active' : ''}}">
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- "Have a Good Day" 弹窗 -->
+  <view class="good-day-popup {{showGoodDayPopup ? 'show' : ''}}" wx:if="{{showGoodDayPopup}}">
+    <!-- 背景遮罩 -->
+    <view class="popup-mask" bindtap="closeGoodDayPopup"></view>
+    
+    <!-- 弹窗内容 -->
+    <view class="popup-content">
+      <!-- 关闭按钮 -->
+      <view class="popup-close" bindtap="closeGoodDayPopup">
+        <text>×</text>
+      </view>
+      
+      <!-- 弹窗文字 -->
+      <view class="popup-text">
+        Have a Good Day!
+      </view>
+    </view>
+  </view>
+
+  <!-- 情绪原因选择弹窗 -->
+  <view class="emotion-reason-popup {{showEmotionReasonPopup ? 'show' : ''}}" wx:if="{{showEmotionReasonPopup}}">
+    <!-- 背景遮罩 -->
+    <view class="popup-mask" bindtap="closeEmotionReasonPopup"></view>
+    
+    <!-- 弹窗内容 -->
+    <view class="emotion-popup-content">
+      <!-- 关闭按钮 -->
+      <view class="popup-close" bindtap="closeEmotionReasonPopup">
+        <text>×</text>
+      </view>
+      
+      <!-- 弹窗标题 -->
+      <view class="emotion-popup-title">
+        {{currentEmotionType === 'angry' ? 'Why Are You Angry?' : currentEmotionType === 'anxious' ? 'Why Are You Anxious?' : 'Why Are You Upset?'}}
+      </view>
+      
+      <!-- 原因选项列表 -->
+      <view class="reason-list">
+        <view wx:for="{{emotionReasons}}" wx:key="id" 
+              class="reason-item">
+          <!-- 勾选框 - 只有这里能点击 -->
+          <view class="checkbox {{item.checked ? 'checked' : ''}}" 
+                bindtap="toggleEmotionReason" 
+                data-id="{{item.id}}">
+          </view>
+          <!-- 选项文字 -->
+          <view class="reason-text">{{item.text}}</view>
+        </view>
+      </view>
+      
+      <!-- 聊天框入口 -->
+      <view class="chat-entrance" bindtap="goToChat">
+        和Calmi聊聊呗～
+      </view>
+    </view>
+  </view>
+
+  <!-- 饮食健康分低弹窗 -->
+  <view class="diet-health-popup {{showDietHealthPopup ? 'show' : ''}}" wx:if="{{showDietHealthPopup}}">
+    <!-- 背景遮罩 -->
+    <view class="popup-mask" bindtap="closeDietHealthPopup"></view>
+    
+    <!-- 弹窗内容 -->
+    <view class="diet-health-popup-content">
+      <!-- 关闭按钮 -->
+      <view class="popup-close" bindtap="closeDietHealthPopup">
+        <text>×</text>
+      </view>
+      
+      <!-- 弹窗文字 -->
+      <view class="diet-popup-text">
+        <view class="diet-text-line">今天的饮食健康分有点低哦~</view>
+        <view class="diet-text-line">是不是情绪不太好呀~</view>
+        <view class="diet-text-line">跟Calmi聊聊吧！</view>
+      </view>
+      
+      <!-- 聊天按钮 -->
+      <view class="chat-with-calmi-btn" bindtap="goToChatFromDiet">
+        和Calmi聊聊呀~
+      </view>
+    </view>
+  </view>
+
+  <!-- 饮食提交次数多于情绪的弹窗（图1） -->
+  <view class="diet-greater-popup {{showDietGreaterPopup ? 'show' : ''}}" wx:if="{{showDietGreaterPopup}}">
+    <!-- 背景遮罩 -->
+    <view class="popup-mask" bindtap="closeDietGreaterPopup"></view>
+    
+    <!-- 弹窗内容 -->
+    <view class="diet-greater-popup-content">
+      <!-- 关闭按钮 -->
+      <view class="popup-close" bindtap="closeDietGreaterPopup">
+        <text>×</text>
+      </view>
+      
+      <!-- 庆祝图标 -->
+      <view class="celebration-icon">
+        <image src="/images/celebration.png" class="celebration-image"></image>
+      </view>
+      
+      <!-- 弹窗文字 -->
+      <view class="popup-main-text">
+        太棒啦！今日饮食打卡圆满完成 🎉
+      </view>
+      
+      <view class="popup-sub-text">
+        别忘了随手记录下此刻的心情呀，<br/>
+        每一份小感受都值得被好好收藏~
+      </view>
+      
+      <!-- 去心情记录按钮 -->
+      <view class="mood-record-btn" bindtap="goToMoodRecord">
+        去心情记录
+      </view>
+    </view>
+  </view>
+
+  <!-- 情绪提交次数多于饮食的弹窗（图2） -->
+  <view class="emotion-greater-popup {{showEmotionGreaterPopup ? 'show' : ''}}" wx:if="{{showEmotionGreaterPopup}}">
+    <!-- 背景遮罩 -->
+    <view class="popup-mask" bindtap="closeEmotionGreaterPopup"></view>
+    
+    <!-- 弹窗内容 -->
+    <view class="emotion-greater-popup-content">
+      <!-- 关闭按钮 -->
+      <view class="popup-close" bindtap="closeEmotionGreaterPopup">
+        <text>×</text>
+      </view>
+      
+      <!-- 庆祝图标 -->
+      <view class="celebration-icon">
+        <image src="/images/celebration.png" class="celebration-image"></image>
+      </view>
+      
+      <!-- 弹窗文字 -->
+      <view class="popup-main-text">
+        恭喜解锁今日心情记录成就 ✨
+      </view>
+      
+      <view class="popup-sub-text">
+        接下来去完成饮食打卡吧，<br/>
+        认真对待生活就是在好好爱自己~
+      </view>
+      
+      <!-- 去饮食打卡按钮 -->
+      <view class="diet-checkin-btn" bindtap="goToDietCheckin">
+        去饮食打卡
+      </view>
+    </view>
+  </view>
+
+  <!-- 固定机器人图标 -->
+  <view class="fixed-robot-icon" bindtap="goToChatFromRobot">
+    <image src="/images/stablerobot.png" class="robot-image"></image>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <view class="bottom-nav">
+    <view class="nav-item active" bindtap="onNavTap" data-nav="home">
+      <image src="/images/home.png" class="nav-icon"></image>
+      <text class="nav-text">主页</text>
+    </view>
+    <view class="nav-item" bindtap="onNavTap" data-nav="agent">
+      <image src="/images/agent.png" class="nav-icon"></image>
+      <text class="nav-text">养生助手</text>
+    </view>
+    <view class="nav-item" bindtap="onNavTap" data-nav="community">
+      <image src="/images/community.png" class="nav-icon"></image>
+      <text class="nav-text">社区</text>
+    </view>
+    <view class="nav-item" bindtap="onNavTap" data-nav="my">
+      <image src="/images/my.png" class="nav-icon"></image>
+      <text class="nav-text">我的</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,131 @@
+.page {
+  background-color: #F8F6F2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: #1A4B33;
+  color: white;
+  text-align: center;
+  padding: 24rpx;
+  font-size: 32rpx;
+}
+
+.content {
+  padding: 32rpx;
+  flex: 1;
+}
+
+.title-box {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.progress-wrap {
+  background: #e5e5e5;
+  height: 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 40rpx;
+}
+
+.progress-bar {
+  background: #C4B39D;
+  height: 100%;
+  border-radius: 10rpx;
+  transition: width 0.5s;
+}
+
+.form-card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.form-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.radio-group label,
+.radio-with-input {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.radio-with-input input {
+  border: 1px solid #ccc;
+  padding: 4rpx 8rpx;
+  border-radius: 8rpx;
+  flex: 1;
+}
+
+.flavor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.flavor-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stars {
+  display: flex;
+  gap: 4rpx;
+}
+
+.star {
+  font-size: 32rpx;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.1s;
+  padding: 4rpx;
+  display: inline-block;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.star:active {
+  transform: scale(1.2);
+}
+
+.star-on {
+  color: #FFD700;
+}
+
+.star-off {
+  color: #ddd;
+}
+
+.meat-veg {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.meat-veg slider {
+  flex: 1;
+}
+
+.meat-veg text {
+  font-size: 24rpx;
+  color: #666;
+  white-space: nowrap;
+}
+
+.footer {
+  padding: 24rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.arrow-btn {
+  width: 80rpx;
+  height: 80rpx;
+}
